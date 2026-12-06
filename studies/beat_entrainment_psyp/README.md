@@ -7,9 +7,15 @@ not yet computed.**
 
 **Question:** Did the participants' EEG respond at the beat frequency, 10 Hz during block 1 and
 40 Hz during block 2? The outcome is the signal-to-noise ratio (SNR) at the beat frequency, power at
-the exact frequency relative to neighbouring frequencies, which isolates a frequency-specific
-response from the broadband differences between tasks. The analytical unit is one participant ×
-protocol phase.
+the exact frequency relative to neighbouring frequencies (0.3–1.0 Hz away), which isolates a
+frequency-specific response from the broadband differences between tasks. The 10 Hz test is also
+adjusted for the change in alpha-band power between the blocks. The analytical unit is one
+participant × protocol phase.
+
+**Time base:** the Muse S samples at a fixed 256 Hz; the timestamps in `eeg.csv` are Bluetooth
+receive times that wander by tens of milliseconds, and some lost packets are hidden by smoothed
+timestamps. The spectra therefore use the sample clock within gap-free runs (split at visible gaps
+and at hidden losses), and the timestamps only to select windows and detect gaps.
 
 The full plan, with hypotheses, windows, pre-processing, tests, sample size and interpretation rules,
 is in [`preregistration.md`](preregistration.md).
@@ -26,12 +32,15 @@ data/dataset/metadata/session_index.csv         sessions with EEG
    ├─ code/beat_spectra.py                   ─► data/beat_snr_rows.csv          SNR per session, phase, channel (not published)
    │                                            data/beat_spectra.npz           median spectra (not published)
    │
-   └─ code/beat_statistics.py                ─► results/primary_tests.csv       H1 (40 Hz), H2 (10 Hz), Holm, TOST
-                                                results/secondary_tests.csv     vs baseline, frontal, local maximum, controls
+   └─ code/beat_statistics.py                ─► results/primary_tests.csv       H1 (40 Hz), H2 (10 Hz, alpha-adjusted), Holm, TOST
+                                                results/secondary_tests.csv     vs baseline, frontal, local maximum, anchored
+                                                                                windows, operator-log exclusions, controls
                                                 results/robustness_models.csv   mixed models
                                                 results/frequency_null.csv      specificity to the beat frequency
-                                                results/artefact_check.csv      carrier pickup indicator
-                                                results/moderators.csv          lighting, individual alpha peak (exploratory)
+                                                results/artefact_check.csv      carrier pickup indicator, per channel
+                                                results/conclusions.csv         interpretation rule of the plan, per hypothesis
+                                                results/moderators.csv          lighting, individual alpha peak, sessions with
+                                                                                archived playback code (exploratory)
                                                 results/snr_summary.csv         SNR by phase, channel and frequency
 ```
 
@@ -42,15 +51,17 @@ No shared processing step is needed: the study reads the curated dataset directl
 | `python studies/beat_entrainment_psyp/run_analysis.py --list` | Show the steps |
 | `python studies/beat_entrainment_psyp/run_analysis.py --step data_quality` | Data-quality inventory only (no spectra) |
 | `python studies/beat_entrainment_psyp/run_analysis.py` | Full analysis (**only after registration**) |
-| `python studies/beat_entrainment_psyp/code/test_synthetic.py` | Pipeline check on synthetic EEG with a known answer |
+| `python studies/beat_entrainment_psyp/code/test_synthetic.py` | Pipeline check on synthetic EEG with a known answer (40 Hz effect, 10 Hz effect, null) |
+| `python studies/beat_entrainment_psyp/code/simulate_alpha_confound.py` | Simulation behind the alpha adjustment of the 10 Hz test (synthetic spectra) |
 
 ## Status
 
 | Step | State |
 |---|---|
-| Stimulus check: beat files are 170/180 Hz (10 Hz) and 134/174 Hz (40 Hz) carriers | Done |
+| Stimulus check: beat files are 170/180 Hz (10 Hz) and 134/174 Hz (40 Hz) pure dichotic carriers | Done |
+| Audit before registration: EEG time base, stimulus and software records, alpha confound of the 10 Hz test | Done |
 | Data-quality inventory: 38 participants for the primary contrasts | Done (`results/data_quality.csv`) |
-| Pipeline verified on synthetic EEG (effect and null scenarios) | Done |
+| Pipeline verified on synthetic EEG (40 Hz effect, 10 Hz effect and null scenarios) | Done |
 | Pre-registration deposited on Zenodo | **To do (authors)** |
 | Spectra, statistics, figures, manuscript | After registration |
 

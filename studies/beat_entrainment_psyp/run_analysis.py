@@ -44,11 +44,11 @@ STEPS: list[Step] = [
                     "--outdir", str(c.cache / "beat/out")],
          passes_outputs_arg=False),
     Step("statistics",
-         "H1 (40 Hz) and H2 (10 Hz), equivalence tests, secondary, robustness and exploratory analyses",
+         "H1 (40 Hz) and H2 (10 Hz, alpha-adjusted), equivalence, secondary, robustness, exploratory, conclusions",
          CODE / "beat_statistics.py",
          [Out(f"beat/stats/{n}", "results") for n in
           ["primary_tests.csv", "secondary_tests.csv", "robustness_models.csv", "frequency_null.csv",
-           "artefact_check.csv", "moderators.csv", "snr_summary.csv"]],
+           "artefact_check.csv", "conclusions.csv", "moderators.csv", "snr_summary.csv"]],
          "results/primary_tests.csv",
          lambda c: ["--rowdir", str(c.extra["study"] / "data"), "--outdir", str(c.cache / "beat/stats")],
          passes_outputs_arg=False),
