@@ -2,8 +2,15 @@
 
 **Paper (planned):** *Do binaural beats entrain the EEG during cognitive work? A frequency-tagged
 analysis of 10 Hz and 40 Hz background audio in a controlled indoor experiment.* Target journal:
-Psychophysiology (provisional). Status: **analysis plan written, to be registered on Zenodo; outcome
-not yet computed.**
+Psychophysiology (provisional). Status: **pre-registered on Zenodo (2026-12-06), before the outcome
+was computed.**
+
+**Pre-registration:** Tomar, P., & Pisello, A. L. (2026). *Pre-registration: EEG response at the
+binaural-beat frequencies during cognitive work (NEUROSYNC).* Zenodo.
+[10.5281/zenodo.24889696](https://doi.org/10.5281/zenodo.24889696). The record holds the plan (PDF) and
+the code at the registered commit
+[`3836323`](https://github.com/tomarp/neurosync-project/commit/38363236d9ef5c0167f40322d95c076a29ca12c3);
+any later change to the analysis code is a deviation and is reported as such.
 
 **Question:** Did the participants' EEG respond at the beat frequency, 10 Hz during block 1 and
 40 Hz during block 2? The outcome is the signal-to-noise ratio (SNR) at the beat frequency, power at
@@ -50,7 +57,7 @@ No shared processing step is needed: the study reads the curated dataset directl
 |---|---|
 | `python studies/beat_entrainment_psyp/run_analysis.py --list` | Show the steps |
 | `python studies/beat_entrainment_psyp/run_analysis.py --step data_quality` | Data-quality inventory only (no spectra) |
-| `python studies/beat_entrainment_psyp/run_analysis.py` | Full analysis (**only after registration**) |
+| `python studies/beat_entrainment_psyp/run_analysis.py` | Full analysis (as registered) |
 | `python studies/beat_entrainment_psyp/code/test_synthetic.py` | Pipeline check on synthetic EEG with a known answer (40 Hz effect, 10 Hz effect, null) |
 | `python studies/beat_entrainment_psyp/code/simulate_alpha_confound.py` | Simulation behind the alpha adjustment of the 10 Hz test (synthetic spectra) |
 
@@ -62,7 +69,7 @@ No shared processing step is needed: the study reads the curated dataset directl
 | Audit before registration: EEG time base, stimulus and software records, alpha confound of the 10 Hz test | Done |
 | Data-quality inventory: 38 participants for the primary contrasts | Done (`results/data_quality.csv`) |
 | Pipeline verified on synthetic EEG (40 Hz effect, 10 Hz effect and null scenarios) | Done |
-| Pre-registration deposited on Zenodo | **To do (authors)** |
+| Pre-registration deposited on Zenodo | Done ([10.5281/zenodo.24889696](https://doi.org/10.5281/zenodo.24889696), 2026-12-06) |
 | Spectra, statistics, figures, manuscript | After registration |
 
 ## Relationship to the other NEUROSYNC studies
