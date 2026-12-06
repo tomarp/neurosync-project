@@ -1,0 +1,3 @@
+hypothesis,target_hz,n_sessions,mean_contrast_at_target_db,global_null_bins,global_fraction_at_or_above_target,global_null_p95_db,local_null_bins,local_fraction_at_or_above_target,local_null_p95_db,frequency_specific
+H1_40Hz,40.0,38,0.11782425250490441,390,0.2358974358974359,0.24493509396285695,50,0.34,0.25828965528290654,False
+H2_10Hz,10.0,38,0.14893353144993612,390,0.11538461538461539,0.22514445987242074,50,0.02,0.14214389575093886,False

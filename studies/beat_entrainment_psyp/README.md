@@ -3,7 +3,7 @@
 **Paper (planned):** *Do binaural beats entrain the EEG during cognitive work? A frequency-tagged
 analysis of 10 Hz and 40 Hz background audio in a controlled indoor experiment.* Target journal:
 Psychophysiology (provisional). Status: **pre-registered on Zenodo (2026-12-06), before the outcome
-was computed.**
+was computed; registered analysis run; manuscript in preparation.**
 
 **Pre-registration:** Tomar, P., & Pisello, A. L. (2026). *Pre-registration: EEG response at the
 binaural-beat frequencies during cognitive work (NEUROSYNC).* Zenodo.
@@ -26,6 +26,23 @@ and at hidden losses), and the timestamps only to select windows and detect gaps
 
 The full plan, with hypotheses, windows, pre-processing, tests, sample size and interpretation rules,
 is in [`preregistration.md`](preregistration.md).
+
+## Result of the registered analysis (2026-12-06)
+
+Run after the registration was published, with the registered code unchanged; no deviation from the
+plan. 38 participants in both primary contrasts; all secondary samples as expected (section 5.2).
+
+| | H1: 40 Hz, block 2 − block 1 | H2: 10 Hz, block 1 − block 2 |
+|---|---|---|
+| Mean difference in SNR (95 % CI) | 0.12 dB (−0.15 to 0.38) | 0.15 dB (−0.14 to 0.44) |
+| d_z; one-sided p (Holm) | 0.15; 0.19 (0.30) | 0.17; 0.15 (0.30) |
+| Equivalence, bounds d_z = ±0.5 | equivalent (±0.41 dB, p = 0.018) | equivalent (±0.44 dB, p = 0.025) |
+| Frequency-specific; pickup flag | no; no | no; no |
+| **Conclusion (section 7)** | **no response at 40 Hz larger than d_z = 0.5** | **no response at 10 Hz larger than d_z = 0.5** |
+
+None of the 14 secondary tests, the control frequencies or the mixed models differed from zero
+(all Holm-adjusted p = 1.0; mixed-model p = 0.51 and 0.19). Mean SNR at 10 and 40 Hz lay between −0.51 and 0.21 dB in every phase and channel (no spectral line in any
+phase). Tables: [`results/`](results/).
 
 ## Chain: dataset → analyses → results
 
@@ -70,7 +87,8 @@ No shared processing step is needed: the study reads the curated dataset directl
 | Data-quality inventory: 38 participants for the primary contrasts | Done (`results/data_quality.csv`) |
 | Pipeline verified on synthetic EEG (40 Hz effect, 10 Hz effect and null scenarios) | Done |
 | Pre-registration deposited on Zenodo | Done ([10.5281/zenodo.24889696](https://doi.org/10.5281/zenodo.24889696), 2026-12-06) |
-| Spectra, statistics, figures, manuscript | After registration |
+| Spectra and statistics (registered analysis, no deviation) | Done (`results/`) |
+| Figures, manuscript | To do |
 
 ## Relationship to the other NEUROSYNC studies
 
