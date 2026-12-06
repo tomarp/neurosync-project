@@ -1,0 +1,3 @@
+hypothesis,supported,frequency_specific,pickup_flag,equivalent,conclusion
+H1_40Hz,False,False,False,True,no response at the beat frequency larger than d_z = 0.5
+H2_10Hz,False,False,False,True,no response at the beat frequency larger than d_z = 0.5

@@ -1,0 +1,6 @@
+hypothesis,moderator,n_red,n_blue,mean_red_db,mean_blue_db,p_two_sided,n,mean_diff_db,dz,p_one_sided,spearman_rho
+H1_40Hz,light_condition,18.0,20.0,0.34315084879576374,-0.08496967099812532,0.10633655078348402,,,,,
+H2_10Hz,light_condition,18.0,20.0,-0.005916476689796967,0.28829846009816407,0.30129830736176416,,,,,
+H1_40Hz,sessions_with_archived_playback_code,,,,,,13.0,-0.07865155842592898,-0.14085383577063726,0.6896200798214667,
+H2_10Hz,sessions_with_archived_playback_code,,,,,,13.0,0.22177603883053892,0.29124930673631955,0.15717721604063004,
+H2_10Hz,distance_of_individual_alpha_peak_from_10Hz,,,,,0.07279560791488507,32.0,,,,-0.3214680847210598
