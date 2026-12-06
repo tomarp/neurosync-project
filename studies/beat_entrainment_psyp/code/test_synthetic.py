@@ -7,7 +7,9 @@ sample's timestamp is the packet's receive time, which wanders around the true s
 delay, SD about 8 ms). The signal has pink background noise, an alpha rhythm (random narrowband process,
 individual peak frequency drawn around 10 Hz with SD 0.5 Hz: the hard case for a 10 Hz test) that is stronger
 during the verbal block by an amount that varies between participants, lost packets (gaps) and artefact
-bursts. The timeline has the three survey submissions and
+bursts, and one hidden packet loss per session (a lost packet whose timestamps the recorder smooths over, so
+no timestamp gap shows; the analysis must still split the run there). The timeline has the three survey
+submissions and
 participant-paced pages around the timed stages, as in the dataset. Two scenarios:
 
   effect  a weak 40 Hz line during the timed items of block 2 only, no 10 Hz line. Expected: H1 supported
@@ -102,6 +104,14 @@ def session(start: pd.Timestamp, line_uv: float, line10_uv: float) -> tuple[pd.D
         keep[g:g + 10 * PACKET] = False
         h = int(RNG.uniform(a + 100, b - 100) * FS_DEVICE)
         x[h:h + 250] += 900.0
+    # Hidden packet loss in the block-2 items: the packet's samples are lost, and the following timestamps are
+    # smoothed over the loss so that no step exceeds the gap rule (as the real recorder does).
+    h = int(RNG.uniform(items2[0] + 150, items2[1] - 150) * FS_DEVICE) // PACKET * PACKET
+    keep[h:h + PACKET] = False
+    span = slice(h - PACKET, h + 11 * PACKET)          # spread over about half a second
+    idx = np.arange(span.start, span.stop)
+    idx = idx[keep[idx]]
+    stamps[idx] = np.linspace(stamps[idx[0]], stamps[idx[-1]], len(idx))
     # Reconstructed phases (as in timeline_master.csv) and the three survey submissions (phase ends).
     phases = [("baseline_survey_response", -300, 0), ("acclimation", 0, 150),
               ("eyes_open_resting_baseline", 150, 450), ("task1_verbal_semantic_10hz", 450, p1 - SURVEY1),
@@ -177,6 +187,8 @@ def run_scenario(name: str, line_uv: float, n_sessions: int = 20, line10_uv: flo
             "all phase-channel cells valid": bool((quality.sessions_valid == quality.sessions).all()),
             "anchored windows present for every session": bool(
                 rows[rows.phase.str.endswith("_anchored")].session_id.nunique() == n_sessions),
+            "hidden packet loss detected in every session": bool(
+                (rows[(rows.phase == "block2") & (rows.channel == "TP9")].hidden_losses > 0).all()),
             "37 Hz control unremarkable": bool(secondary.loc["control37_block2_vs_block1", "p"] > 0.01),
             "no carrier pickup flagged": not bool(artefact.pickup_flag.any()),
         }

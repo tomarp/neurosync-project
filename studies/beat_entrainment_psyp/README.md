@@ -13,8 +13,9 @@ adjusted for the change in alpha-band power between the blocks. The analytical u
 participant × protocol phase.
 
 **Time base:** the Muse S samples at a fixed 256 Hz; the timestamps in `eeg.csv` are Bluetooth
-receive times that wander by tens of milliseconds. The spectra therefore use the sample clock
-within gap-free runs, and the timestamps only to select windows and detect gaps.
+receive times that wander by tens of milliseconds, and some lost packets are hidden by smoothed
+timestamps. The spectra therefore use the sample clock within gap-free runs (split at visible gaps
+and at hidden losses), and the timestamps only to select windows and detect gaps.
 
 The full plan, with hypotheses, windows, pre-processing, tests, sample size and interpretation rules,
 is in [`preregistration.md`](preregistration.md).
@@ -38,7 +39,8 @@ data/dataset/metadata/session_index.csv         sessions with EEG
                                                 results/frequency_null.csv      specificity to the beat frequency
                                                 results/artefact_check.csv      carrier pickup indicator, per channel
                                                 results/conclusions.csv         interpretation rule of the plan, per hypothesis
-                                                results/moderators.csv          lighting, individual alpha peak (exploratory)
+                                                results/moderators.csv          lighting, individual alpha peak, sessions with
+                                                                                archived playback code (exploratory)
                                                 results/snr_summary.csv         SNR by phase, channel and frequency
 ```
 
@@ -50,6 +52,7 @@ No shared processing step is needed: the study reads the curated dataset directl
 | `python studies/beat_entrainment_psyp/run_analysis.py --step data_quality` | Data-quality inventory only (no spectra) |
 | `python studies/beat_entrainment_psyp/run_analysis.py` | Full analysis (**only after registration**) |
 | `python studies/beat_entrainment_psyp/code/test_synthetic.py` | Pipeline check on synthetic EEG with a known answer (40 Hz effect, 10 Hz effect, null) |
+| `python studies/beat_entrainment_psyp/code/simulate_alpha_confound.py` | Simulation behind the alpha adjustment of the 10 Hz test (synthetic spectra) |
 
 ## Status
 

@@ -38,9 +38,11 @@ TARGET_HZ = {"beat10": 10.0, "beat40": 40.0}
 # Carrier aliases: folded frequency and the block (hypothesis) in which the carrier plays.
 ALIASES = {"alias170": (86, "block1", "H2_10Hz"), "alias180": (76, "block1", "H2_10Hz"),
            "alias134": (122, "block2", "H1_40Hz"), "alias174": (82, "block2", "H1_40Hz")}
-# Operator log (dataset paper, deviation log): audio or headphone disruption (P03, P17) and a restart of
-# task block 1 (P35). Excluded only in the corresponding secondary analysis.
-OPERATOR_AUDIO_EVENTS = {"P03", "P17", "P35"}
+# Operator log (dataset paper, deviation log): audio or headphone disruption (P03, P17), platform crash or
+# restart (P08, P10, P15, P35; P35 restarted task block 1). Excluded only in the corresponding secondary analysis.
+OPERATOR_AUDIO_EVENTS = {"P03", "P08", "P10", "P15", "P17", "P35"}
+# Sessions run after beat playback entered the archived presentation software (by commit time): exploratory subset.
+ARCHIVED_PLAYBACK = {f"P{i:02d}" for i in range(28, 41)}
 
 
 def holm(p: list[float]) -> list[float]:
@@ -52,16 +54,25 @@ def holm(p: list[float]) -> list[float]:
     return adj.tolist()
 
 
-def channel_mean(rows: pd.DataFrame, value: str, channels: list[str], both_only: bool = False,
-                 exclude: set[str] | None = None) -> pd.DataFrame:
-    """Per session and phase: mean of `value` over the valid channels in `channels` (participant-level)."""
-    d = rows[rows.channel.isin(channels) & rows.valid & rows[value].notna()]
+def contrast_wide(rows: pd.DataFrame, value: str, channels: list[str], on: str, off: str,
+                  both_only: bool = False, exclude: set[str] | None = None) -> pd.DataFrame:
+    """One row per session: mean of `value` in phase `on` and in phase `off`, over the channels in `channels`
+    that are valid (and have a value) in BOTH phases, so the two phases are compared on the same channels.
+    both_only: keep only sessions in which all `channels` qualify."""
+    d = rows[rows.channel.isin(channels) & rows.valid & rows[value].notna() & rows.phase.isin([on, off])]
     if exclude:
         d = d[~d.participant_id.isin(exclude)]
-    g = d.groupby(["session_id", "participant_id", "light_condition", "phase"])[value].agg(["mean", "count"]).reset_index()
+    keys = ["session_id", "participant_id", "light_condition"]
+    v = d.pivot_table(index=keys + ["channel"], columns="phase", values=value, aggfunc="first")
+    if on not in v or off not in v:
+        return pd.DataFrame(columns=keys + [on, off, "n_channels"])
+    v = v[[on, off]].dropna()
+    g = v.groupby(level=keys)
+    wide = g.mean()
+    wide["n_channels"] = g.size()
     if both_only:
-        g = g[g["count"] == len(channels)]
-    return g.pivot_table(index=["session_id", "participant_id", "light_condition"], columns="phase", values="mean").reset_index()
+        wide = wide[wide.n_channels == len(channels)]
+    return wide.reset_index()
 
 
 def paired(wide: pd.DataFrame, a: str, b: str, alternative: str) -> dict:
@@ -91,12 +102,15 @@ def tost(wide: pd.DataFrame, a: str, b: str) -> dict:
 
 
 def alpha_adjusted(rows: pd.DataFrame, on: str, off: str) -> dict:
-    """H2 alpha adjustment: regress the 10 Hz SNR contrast on the change in alpha-band power (8-12 Hz, dB,
-    temporal channels) across participants; the intercept is the contrast at zero alpha change (one-sided)."""
+    """H2 alpha adjustment: regress the 10 Hz SNR contrast on the change in alpha-band power (8-12 Hz without
+    9.8-10.2 Hz, dB, the same temporal channels) across participants; the intercept is the contrast at zero
+    alpha change (one-sided)."""
     rows = rows.assign(alpha_db=10 * np.log10(rows["alpha_power"]))
-    snr = channel_mean(rows, "beat10_snr_db", PRIMARY_CH)
-    alp = channel_mean(rows, "alpha_db", PRIMARY_CH)
-    d = pd.DataFrame({"d10": snr[on] - snr[off], "dalpha": alp[on] - alp[off]}).dropna()
+    snr = contrast_wide(rows, "beat10_snr_db", PRIMARY_CH, on, off)
+    alp = contrast_wide(rows, "alpha_db", PRIMARY_CH, on, off)
+    m = snr.merge(alp, on="session_id", suffixes=("_snr", "_alpha"))
+    m = m[m.n_channels_snr == m.n_channels_alpha]
+    d = pd.DataFrame({"d10": m[f"{on}_snr"] - m[f"{off}_snr"], "dalpha": m[f"{on}_alpha"] - m[f"{off}_alpha"]}).dropna()
     n = len(d)
     if n < 5:
         return {"alpha_adj_n": n}
@@ -105,14 +119,17 @@ def alpha_adjusted(rows: pd.DataFrame, on: str, off: str) -> dict:
     resid = d.d10.to_numpy() - x @ beta
     cov = (resid @ resid / (n - 2)) * np.linalg.inv(x.T @ x)
     t = beta[0] / np.sqrt(cov[0, 0])
-    return {"alpha_adj_n": n, "alpha_change_db_mean": float(d.dalpha.mean()), "alpha_adj_slope": float(beta[1]),
-            "alpha_adj_intercept_db": float(beta[0]), "alpha_adj_p": float(stats.t.sf(t, n - 2))}
+    return {"alpha_adj_n": n, "alpha_change_db_mean": float(d.dalpha.mean()),
+            "alpha_change_db_sd": float(d.dalpha.std(ddof=1)), "alpha_change_db_min": float(d.dalpha.min()),
+            "alpha_change_db_max": float(d.dalpha.max()), "alpha_adj_slope": float(beta[1]),
+            "alpha_adj_intercept_db": float(beta[0]), "alpha_adj_se": float(np.sqrt(cov[0, 0])),
+            "alpha_adj_p": float(stats.t.sf(t, n - 2))}
 
 
 def primary_tests(rows: pd.DataFrame) -> pd.DataFrame:
     out = []
     for hyp, freq, on, off in PRIMARY:
-        wide = channel_mean(rows, f"{freq}_snr_db", PRIMARY_CH)
+        wide = contrast_wide(rows, f"{freq}_snr_db", PRIMARY_CH, on, off)
         r = {"hypothesis": hyp, "frequency": freq, "beat_phase": on, "comparison_phase": off,
              "channels": "+".join(PRIMARY_CH), **paired(wide, on, off, "greater")}
         if freq == "beat10":
@@ -145,8 +162,8 @@ def secondary_tests(rows: pd.DataFrame) -> pd.DataFrame:
               ("control13_block1_vs_block2", "control13_snr_db", PRIMARY_CH, "block1", "block2", False, None)]
     out = []
     for name, value, chans, on, off, both, excl in specs:
-        wide = channel_mean(rows, value, chans, both_only=both, exclude=excl)
-        if on not in wide or off not in wide:
+        wide = contrast_wide(rows, value, chans, on, off, both_only=both, exclude=excl)
+        if wide.empty:
             out.append({"test": name, "value": value, "channels": "+".join(chans), "phase": on,
                         "comparison_phase": off, "n": 0})
             continue
@@ -178,7 +195,7 @@ def mixed_models(rows: pd.DataFrame) -> pd.DataFrame:
 def frequency_null(npz: Path, rows: pd.DataFrame) -> pd.DataFrame:
     """The primary contrast at every 0.1 Hz bin from 5 to 45 Hz: where does the beat frequency rank?
 
-    Per session and phase the SNR curve is averaged over the valid temporal channels (as the primary outcome),
+    Per session the SNR curve is averaged over the temporal channels valid in both phases (as the primary outcome),
     the curves are differenced (beat block minus other block) and averaged over sessions with both phases.
     Global null: all bins more than 0.5 Hz from the target. Local null: bins 0.5-3.0 Hz from the target, which
     share the broad spectral features near it (the alpha peak near 10 Hz)."""
@@ -196,17 +213,15 @@ def frequency_null(npz: Path, rows: pd.DataFrame) -> pd.DataFrame:
             out[j] = 10 * np.log10(spec[i] / nb.mean())
         return out
 
-    def phase_curve(sid, phase):
-        curves = [snr_curve(lookup[(sid, phase, ch)]) for ch in PRIMARY_CH if (sid, phase, ch) in lookup]
-        return np.mean(curves, axis=0) if curves else None
-
     sessions = sorted({k[0] for k in lookup})
     res = []
     for hyp, freq, on, off in PRIMARY:
         diffs = []
         for sid in sessions:
-            a, b = phase_curve(sid, on), phase_curve(sid, off)
-            if a is not None and b is not None:
+            chans = [ch for ch in PRIMARY_CH if (sid, on, ch) in lookup and (sid, off, ch) in lookup]
+            if chans:
+                a = np.mean([snr_curve(lookup[(sid, on, ch)]) for ch in chans], axis=0)
+                b = np.mean([snr_curve(lookup[(sid, off, ch)]) for ch in chans], axis=0)
                 diffs.append(a - b)
         mean_diff = np.mean(diffs, axis=0)
         target = TARGET_HZ[freq]
@@ -227,17 +242,22 @@ def frequency_null(npz: Path, rows: pd.DataFrame) -> pd.DataFrame:
 
 
 def artefact_check(rows: pd.DataFrame) -> pd.DataFrame:
-    """Mean SNR (over sessions) at each folded carrier frequency, per channel, in the block that plays the carrier
-    and in the no-audio baseline. A channel mean above ARTEFACT_DB flags possible electrical pickup."""
+    """Mean SNR (over sessions) at each folded carrier frequency, per channel, in the block that plays the carrier,
+    the other block and the no-audio baseline. Possible electrical pickup is flagged on a channel when the mean in
+    the playing block exceeds ARTEFACT_DB and exceeds the mean in the other block by at least ARTEFACT_DB (a
+    constant line of the recording system at that frequency appears in both blocks and is not flagged)."""
     out = []
     for name, (folded, phase, hyp) in ALIASES.items():
+        other = "block2" if phase == "block1" else "block1"
         for ch in PRIMARY_CH + FRONTAL_CH:
             sel = rows.valid & (rows.channel == ch)
-            d = rows[sel & (rows.phase == phase)][f"{name}_snr_db"].dropna()
-            base = rows[sel & (rows.phase == "baseline")][f"{name}_snr_db"].dropna()
+            mean = {ph: float(rows[sel & (rows.phase == ph)][f"{name}_snr_db"].dropna().mean())
+                    for ph in (phase, other, "baseline")}
+            n = int(rows[sel & (rows.phase == phase)][f"{name}_snr_db"].notna().sum())
+            flag = bool(mean[phase] > ARTEFACT_DB and mean[phase] - mean[other] >= ARTEFACT_DB)
             out.append({"alias": name, "folded_hz": folded, "phase_playing": phase, "hypothesis": hyp, "channel": ch,
-                        "n": len(d), "mean_snr_db_playing": float(d.mean()), "mean_snr_db_baseline": float(base.mean()),
-                        "pickup_flag": bool(d.mean() > ARTEFACT_DB)})
+                        "n": n, "mean_snr_db_playing": mean[phase], "mean_snr_db_other_block": mean[other],
+                        "mean_snr_db_baseline": mean["baseline"], "pickup_flag": flag})
     return pd.DataFrame(out)
 
 
@@ -256,6 +276,8 @@ def conclusions(primary: pd.DataFrame, null: pd.DataFrame, artefact: pd.DataFram
             c = "SNR higher at the beat frequency but not specific to it; not interpreted as a response to the beat"
         elif r.contrast_significant:
             c = "SNR at 10 Hz higher in the beat block but not separable from the change in alpha power"
+        elif r.ci95_high < 0:
+            c = "SNR lower in the beat block than in the comparison block (opposite to the hypothesis)"
         elif equivalent:
             c = "no response at the beat frequency larger than d_z = 0.5"
         else:
@@ -268,12 +290,19 @@ def conclusions(primary: pd.DataFrame, null: pd.DataFrame, artefact: pd.DataFram
 def moderators(rows: pd.DataFrame, npz: Path) -> pd.DataFrame:
     out = []
     for hyp, freq, on, off in PRIMARY:
-        wide = channel_mean(rows, f"{freq}_snr_db", PRIMARY_CH)
+        wide = contrast_wide(rows, f"{freq}_snr_db", PRIMARY_CH, on, off)
         wide["diff"] = wide[on] - wide[off]
         red, blue = wide[wide.light_condition == "red"]["diff"].dropna(), wide[wide.light_condition == "blue"]["diff"].dropna()
         t = stats.ttest_ind(red, blue, equal_var=False)
         out.append({"hypothesis": hyp, "moderator": "light_condition", "n_red": len(red), "n_blue": len(blue),
                     "mean_red_db": red.mean(), "mean_blue_db": blue.mean(), "p_two_sided": float(t.pvalue)})
+    # Primary contrasts in the sessions run with archived beat-playback code (descriptive).
+    for hyp, freq, on, off in PRIMARY:
+        wide = contrast_wide(rows, f"{freq}_snr_db", PRIMARY_CH, on, off)
+        wide = wide[wide.participant_id.isin(ARCHIVED_PLAYBACK)]
+        r = paired(wide, on, off, "greater")
+        out.append({"hypothesis": hyp, "moderator": "sessions_with_archived_playback_code", "n": r.get("n"),
+                    "mean_diff_db": r.get("mean_diff_db"), "dz": r.get("dz"), "p_one_sided": r.get("p")})
     # Individual alpha peak frequency (7-13 Hz, baseline, TP channels) versus the 10 Hz contrast. The peak is
     # taken after removing the 1/f trend (straight line in log-log coordinates, fitted on 2-40 Hz without
     # 7-14 Hz); a maximum at the band edge means no alpha peak, and the channel is not used.
@@ -290,7 +319,7 @@ def moderators(rows: pd.DataFrame, npz: Path) -> pd.DataFrame:
             j = int(np.argmax(resid))
             if 0 < j < band.sum() - 1:
                 iaf.setdefault(sid, []).append(freqs[band][j])
-    wide = channel_mean(rows, "beat10_snr_db", PRIMARY_CH)
+    wide = contrast_wide(rows, "beat10_snr_db", PRIMARY_CH, "block1", "block2")
     wide["diff"] = wide["block1"] - wide["block2"]
     wide["iaf_distance_hz"] = wide.session_id.map(lambda s: abs(np.mean(iaf[s]) - 10.0) if s in iaf else np.nan)
     d = wide.dropna(subset=["diff", "iaf_distance_hz"])
