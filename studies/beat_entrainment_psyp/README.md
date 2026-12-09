@@ -1,8 +1,8 @@
 # EEG response at the binaural-beat frequencies (pre-registered)
 
-**Paper (planned):** *Do binaural beats entrain the EEG during cognitive work? A frequency-tagged
-analysis of 10 Hz and 40 Hz background audio in a controlled indoor experiment.* Target journal:
-Psychophysiology (provisional). Status: **pre-registered on Zenodo (2026-12-06), before the outcome
+**Paper (in preparation):** *No detectable beat-frequency EEG response to 10 Hz and 40 Hz binaural beats
+during cognitive tasks: a pre-registered frequency-tagging study with a consumer EEG headband.* Target journal:
+International Journal of Psychophysiology. Status: **pre-registered on Zenodo (2026-12-06), before the outcome
 was computed; registered analysis run; manuscript in preparation.**
 
 **Pre-registration:** Tomar, P., & Pisello, A. L. (2026). *Pre-registration: EEG response at the
