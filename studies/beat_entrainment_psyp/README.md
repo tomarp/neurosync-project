@@ -3,7 +3,7 @@
 **Paper (in preparation):** *No detectable beat-frequency EEG response to 10 Hz and 40 Hz binaural beats
 during cognitive tasks: a pre-registered frequency-tagging study with a consumer EEG headband.* Target journal:
 International Journal of Psychophysiology. Status: **pre-registered on Zenodo (2026-12-06), before the outcome
-was computed; registered analysis run; manuscript in preparation.**
+was computed; registered and post-hoc analyses run; manuscript in preparation.**
 
 **Pre-registration:** Tomar, P., & Pisello, A. L. (2026). *Pre-registration: EEG response at the
 binaural-beat frequencies during cognitive work (NEUROSYNC).* Zenodo.
@@ -43,6 +43,32 @@ plan. 38 participants in both primary contrasts; all secondary samples as expect
 None of the 14 secondary tests, the control frequencies or the mixed models differed from zero
 (all Holm-adjusted p = 1.0; mixed-model p = 0.51 and 0.19). Mean SNR at 10 and 40 Hz lay between −0.51 and 0.21 dB in every phase and channel (no spectral line in any
 phase). Tables: [`results/`](results/).
+
+## Post-hoc analyses (not pre-registered)
+
+Added after the registered result, to interpret it. They do not change the registered conclusions. Run them after
+`run_analysis.py`, in this order; each script describes its method and outputs in its header.
+
+| Script (`code/`) | Question | Main tables (`results/posthoc/`) |
+|---|---|---|
+| `posthoc_analyses.py` | Bayes factors, stricter cleaning, detection per participant, harmonics, artefacts, audibility | `bayes_factors`, `cleaning_robustness`, `individual_detection`, `extras_harmonics_ci`, `artefact_*`, `instrument_line`, `audibility_association` |
+| `posthoc_sensitivity.py` | Which response amplitude would have been detected; first phase-coherent detector | `sensitivity`, `sensitivity_mde`, `coherent_detection`, `coherent_individual` |
+| `posthoc_coherent_checks.py` | Specificity and artefact checks of the coherent result | `coherent_checks` |
+| `posthoc_timebase.py`, `posthoc_timebase_chf.py` | What a spectral line loses on Bluetooth receive timestamps | `timebase_*` |
+| `posthoc_playback_check.py` | Did playback cover the analysis windows? | `playback_check` |
+| `posthoc_stimulus_check.py` | Carriers, beat, level and leakage of the audio files | `stimulus_check` |
+| `posthoc_coherent.py` | Exact phase-coherent detection, 144 specifications, family-wise inference, power with unequal responses | `coherent_main`, `coherent_speccurve`, `coherent_familywise`, `coherent_phase`, `coherent_sensitivity`, `coherent_playback` |
+| `posthoc_figures.py` | Figures | `figures/` |
+
+- **Detection limits.** Injected 40 Hz and 10 Hz signals are detected by the registered test with 80 % power from 0.18 and
+  0.45 µV (peak); with unequal responses between participants from 0.18 and 0.42–0.45 µV.
+- **Coherent 40 Hz contrast.** The exploratory phase-coherent detector gives a positive 40 Hz contrast (t = 2.6). It is not
+  significant over the whole search (family-wise p = 1.0), and over the 40 Hz settings alone p = 0.11. Five of 38 participants
+  pass the individual threshold in the 40 Hz block (1.8 expected; p = 0.036, uncorrected). This is a hypothesis for a new study, not
+  a detected response.
+- **Inputs outside this repository.** `posthoc_playback_check.py` needs `ffmpeg` and the session videos, which are not in the
+  Zenodo dataset; the last section of `posthoc_coherent.py` uses its output. `posthoc_stimulus_check.py` needs `ffmpeg` and
+  the [platform repository](https://github.com/tomarp/neurosync-platform) as `platform/`.
 
 ## Chain: dataset → analyses → results
 
@@ -88,7 +114,8 @@ No shared processing step is needed: the study reads the curated dataset directl
 | Pipeline verified on synthetic EEG (40 Hz effect, 10 Hz effect and null scenarios) | Done |
 | Pre-registration deposited on Zenodo | Done ([10.5281/zenodo.24889696](https://doi.org/10.5281/zenodo.24889696), 2026-12-06) |
 | Spectra and statistics (registered analysis, no deviation) | Done (`results/`) |
-| Figures, manuscript | To do |
+| Post-hoc analyses and figures | Done (`results/posthoc/`) |
+| Manuscript | In preparation |
 
 ## Relationship to the other NEUROSYNC studies
 
@@ -101,4 +128,4 @@ No shared processing step is needed: the study reads the curated dataset directl
 ## Not published (working copy only)
 
 - `data/`: participant-level SNR rows and spectra.
-- `manuscript/`: drafts, when started.
+- `manuscript/`: drafts.

@@ -22,9 +22,10 @@
 NEUROSYNC is a controlled laboratory study of the neurophysiological and subjective responses of people at work to
 chromatic ambient lighting and binaural-beat audio. Forty adults each completed one seated session in the NEXT.ROOM
 test room at the University of Perugia, under red or blue ambient lighting assigned between participants. Every session
-followed the same protocol: an entry survey, acclimation, an eyes-open resting baseline, a verbal-semantic task with
-10 Hz binaural-beat background audio, a survey, a visuospatial task with 40 Hz binaural-beat background audio, and a
-final survey. The study recorded four-channel EEG (Muse S), wrist physiology (Empatica EmbracePlus), video and the
+had the same stages: an entry survey and an acclimation period (in this order in the last nine sessions, acclimation
+first in the earlier ones; see [docs/protocol/README.md](docs/protocol/README.md)), an eyes-open resting baseline, a
+verbal-semantic task with 10 Hz binaural-beat background audio, a survey, a visuospatial task with 40 Hz binaural-beat
+background audio, and a final survey. The study recorded four-channel EEG (Muse S), wrist physiology (Empatica EmbracePlus), video and the
 questionnaires on one session timeline.
 
 This repository holds the project's code, documentation and published results. **The data are never in it:** the
@@ -86,16 +87,17 @@ Every study folder has the same layout:
 
 | Article | Status | Code |
 |---|---|---|
-| Tomar, P. & Pisello, A. L. *Residualized physiology–behavior convergence for interpreting multimodal occupant-response inference in controlled indoor experiments.* | Under review, *Building and Environment* | [`studies/pbc_bae/`](studies/pbc_bae/README.md) |
+| Tomar, P. & Pisello, A. L. (2027). *Residualized physiology–behavior convergence for interpreting multimodal occupant-response inference in controlled indoor experiments.* Building and Environment, 310, 115734. https://doi.org/10.1016/j.buildenv.2026.115734 | Published | [`studies/pbc_bae/`](studies/pbc_bae/README.md) |
 | Tomar, P. & Pisello, A. L. *NEUROSYNC: An auditable protocol-to-data architecture for multimodal occupant-response experiments under chromatic ambient lighting and auditory stimulation.* | Submitted, *Journal of Building Engineering* | [`studies/methods_jbe/`](studies/methods_jbe/README.md) |
 | Tomar, P., Martins Gnecco, V. & Pisello, A. L. *NEUROSYNC: Subjective task experience and acoustic appraisal during auditory stimulation under chromatic ambient lighting.* Brief Report. | Ready for submission, *Open Research Europe* | [`studies/subjective_experience_ore/`](studies/subjective_experience_ore/README.md) |
 | *NEUROSYNC: Multimodal auditory stimulation under chromatic ambient lighting: Experiment design and preliminary findings.* Conference contribution. | Presented, 52nd National Conference of the Italian Acoustical Association (AIA), 2026 | [`studies/preliminary_findings_aia/`](studies/preliminary_findings_aia/README.md) |
-| Tomar, P. & Pisello, A. L. *EEG response at the binaural-beat frequencies during cognitive work.* | Pre-registered (https://doi.org/10.5281/zenodo.24889696); registered analysis run; manuscript in preparation | [`studies/beat_entrainment_psyp/`](studies/beat_entrainment_psyp/README.md) |
+| Tomar, P. & Pisello, A. L. *EEG response at the binaural-beat frequencies during cognitive work.* | Pre-registered (https://doi.org/10.5281/zenodo.24889696); registered and post-hoc analyses run; manuscript in preparation | [`studies/beat_entrainment_psyp/`](studies/beat_entrainment_psyp/README.md) |
 
 The beat-entrainment analysis plan and code were deposited on Zenodo before any narrowband EEG measure was computed,
 at commit [`3836323`](https://github.com/tomarp/neurosync-project/commit/38363236d9ef5c0167f40322d95c076a29ca12c3).
 The registered analysis was run unchanged; any later change to its code is reported as a deviation. The registered
-results are in [`studies/beat_entrainment_psyp/results/`](studies/beat_entrainment_psyp/results/).
+results are in [`studies/beat_entrainment_psyp/results/`](studies/beat_entrainment_psyp/results/); analyses added after
+registration are kept apart in `code/posthoc_*.py` and `results/posthoc/`.
 
 ## Reproducing the results
 

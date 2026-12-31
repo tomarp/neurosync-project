@@ -19,7 +19,7 @@ export or the pipeline code establishes it.
 
 | File | Columns | Rate | Values |
 |---|---|---|---|
-| `acc.csv` | `datetime`, `x`, `y`, `z` | 64 Hz | Empatica 3-axis acceleration in raw integer counts. The pipeline converts counts to g (see `04_run_empatica.py`) |
+| `acc.csv` | `datetime`, `x`, `y`, `z` | 64 Hz | Empatica 3-axis acceleration in raw integer counts. The pipeline converts counts to g (see `code/process/wearable.py`) |
 | `bvp.csv` | `datetime`, `values` | 64 Hz | Empatica blood-volume pulse, unitless photoplethysmography signal |
 | `eda.csv` | `datetime`, `values` | 4 Hz | Empatica electrodermal activity, as exported; the unit is not recorded in the file |
 | `temp.csv` | `datetime`, `values` | 1 Hz | Empatica skin temperature; values of 29–32 are consistent with °C, which the pipeline assumes |

@@ -1,9 +1,9 @@
 # Residualized physiology–behavior convergence (PBC)
 
-**Paper:** *Residualized Physiology–Behavior Convergence for Interpreting
-Multimodal Occupant-Response Inference in Controlled Indoor Experiments*,
-Building and Environment, manuscript BAE-D-26-05580. Under review (revision 2,
-October 2026).
+**Paper (published):** Tomar, P., & Pisello, A. L. (2027). Residualized
+physiology–behavior convergence for interpreting multimodal occupant-response
+inference in controlled indoor experiments. *Building and Environment*, 310,
+115734. https://doi.org/10.1016/j.buildenv.2026.115734
 
 **Question:** Which associations between physiology (EEG, wearable) and
 camera-observed behavior remain after removing the mean structure due to
@@ -102,7 +102,7 @@ The following was verified on 2026-12-03; details are in
 | `draft_v0_2026-05-15/` | First LaTeX draft |
 | `draft_v1_supervisor_review_2026-06-17/` | Draft with supervisor comments and responses |
 | `draft_v2_2026-06-17/` | Revised draft |
-| `submission_1_2026-06-17/` | First submission |
-| `revision_1_2026-07-13/` | Revision 1, with the editor's comments |
-| `revision_2_package_2026-09-24/` | First revision-2 package (superseded) |
-| `revision_2_final_2026-10-13/` | **Current**: revision 2, with the response to reviewers and the robustness supplement |
+| `submission_2026-06-17/` | First submission |
+| `submission_revision_1_2026-07-13/` | Revision 1 |
+| `submission_revision_2_2026-09-24/` | First revision-2 package (superseded) |
+| `submission_revision_2_final_2026-10-13/` | Revision 2, the last submitted version |

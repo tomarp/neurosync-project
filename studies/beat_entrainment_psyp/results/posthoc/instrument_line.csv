@@ -1,0 +1,9 @@
+scope,value,of
+sessions with the line > 3 dB on any channel and phase,35.0,38
+"median SNR (dB) at 42.7 Hz, AF7",8.312342028741018,110
+"median SNR (dB) at 42.7 Hz, AF8",1.7093258917457606,110
+"median SNR (dB) at 42.7 Hz, TP10",0.5118088092781615,107
+"median SNR (dB) at 42.7 Hz, TP9",1.0184307997043982,108
+"median SNR (dB) at 42.7 Hz, TP9/TP10, baseline",0.812586987973854,65
+"median SNR (dB) at 42.7 Hz, TP9/TP10, block1",0.6586407507694669,74
+"median SNR (dB) at 42.7 Hz, TP9/TP10, block2",0.6777129916213148,76
