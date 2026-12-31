@@ -1,0 +1,25 @@
+quantity,value
+sessions with video audio,40.0
+sessions with EEG and video,39.0
+10 Hz carriers detected,20.0
+40 Hz carriers detected,18.0
+10 Hz before 40 Hz,17.0
+"10 Hz playback duration, median s",810.0
+"10 Hz playback duration, min s",15.0
+"40 Hz playback duration, median s",830.0
+"40 Hz playback duration, min s",75.0
+"interruptions within 10 Hz playback, sessions with any",2.0
+"interruptions within 40 Hz playback, sessions with any",4.0
+"carrier SNR in the audio track, median dB (10 Hz pair)",49.560305211333116
+"carrier SNR in the audio track, median dB (40 Hz pair)",64.06431350386787
+"interaural separation, median dB (other minus own channel), 10 Hz left carrier",-3.471689294141471e-08
+"interaural separation, median dB, 10 Hz right carrier",-1.2998764709543046e-08
+"interaural separation, median dB, 40 Hz left carrier",0.0
+"interaural separation, median dB, 40 Hz right carrier",0.0
+"transition between tracks, median s",35.0
+block1 EEG window inside matching playback (within alignment uncertainty),13.0
+block1 EEG window inside matching playback (strict),12.0
+block1 sessions evaluated,16.0
+block2 EEG window inside matching playback (within alignment uncertainty),14.0
+block2 EEG window inside matching playback (strict),13.0
+block2 sessions evaluated,16.0

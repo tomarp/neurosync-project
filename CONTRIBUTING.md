@@ -22,7 +22,7 @@ Create a Python 3.10+ virtual environment and install `requirements.txt`, then
 run:
 
 ```bash
-python -m compileall -q analysis pipeline tests
+python -m compileall -q code studies tests
 python tests/validate_public_release.py
 ```
 

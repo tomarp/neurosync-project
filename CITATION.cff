@@ -34,3 +34,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.20733804"
     description: "NEUROSYNC dataset record"
+  - type: doi
+    value: "10.5281/zenodo.24889696"
+    description: "Pre-registration of the beat-entrainment study"
+  - type: doi
+    value: "10.1016/j.buildenv.2026.115734"
+    description: "Article: residualized physiology-behavior convergence (Building and Environment 310, 115734)"

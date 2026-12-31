@@ -1,0 +1,31 @@
+file,quantity,value
+10HzBinauralBeats.mp3,left carrier (Hz),169.99981762851493
+10HzBinauralBeats.mp3,right carrier (Hz),179.999181730319
+10HzBinauralBeats.mp3,beat frequency (Hz),9.999364101804076
+10HzBinauralBeats.mp3,beat offset from nominal (ppm),-63.58981959238008
+10HzBinauralBeats.mp3,"left RMS (dBFS, unweighted)",-12.275979189487167
+10HzBinauralBeats.mp3,"left level (dB re unweighted, A-weighted difference)",-12.569923394027374
+10HzBinauralBeats.mp3,left envelope modulation at the beat frequency (%),0.460820644412086
+10HzBinauralBeats.mp3,left: opposite carrier re own carrier (dB),-54.63463288128022
+10HzBinauralBeats.mp3,"right RMS (dBFS, unweighted)",-12.265011824222498
+10HzBinauralBeats.mp3,"right level (dB re unweighted, A-weighted difference)",-11.950107210615974
+10HzBinauralBeats.mp3,right envelope modulation at the beat frequency (%),0.21139259437059854
+10HzBinauralBeats.mp3,right: opposite carrier re own carrier (dB),-50.76465957080092
+40HzBinauralBeats.mp3,left carrier (Hz),134.0000000018408
+40HzBinauralBeats.mp3,right carrier (Hz),173.99999997690136
+40HzBinauralBeats.mp3,beat frequency (Hz),39.999999975060575
+40HzBinauralBeats.mp3,beat offset from nominal (ppm),-0.0006234856186893012
+40HzBinauralBeats.mp3,"left RMS (dBFS, unweighted)",-16.091668441884757
+40HzBinauralBeats.mp3,"left level (dB re unweighted, A-weighted difference)",-15.326925161073142
+40HzBinauralBeats.mp3,left envelope modulation at the beat frequency (%),0.05758513679787209
+40HzBinauralBeats.mp3,left: opposite carrier re own carrier (dB),-76.05541088430228
+40HzBinauralBeats.mp3,"right RMS (dBFS, unweighted)",-16.089281856389956
+40HzBinauralBeats.mp3,"right level (dB re unweighted, A-weighted difference)",-12.315451022207455
+40HzBinauralBeats.mp3,right envelope modulation at the beat frequency (%),0.07518794395229754
+40HzBinauralBeats.mp3,right: opposite carrier re own carrier (dB),-70.19917928813787
+spoken items,"active-speech RMS (dBFS, unweighted), median",-19.449057628352683
+spoken items,"A-weighted minus unweighted (dB), median",-2.596615374366362
+spoken items,F0 median (Hz),216.21621621621622
+spoken items,F0 25th percentile (Hz),177.77777777777777
+spoken items,F0 75th percentile (Hz),258.06451612903226
+spoken items,share of voiced frames with F0 150-200 Hz,0.35376044568245124

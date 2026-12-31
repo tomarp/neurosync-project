@@ -1,0 +1,16 @@
+quantity,value
+"family size (specifications x centres, both frequencies)",2124.0
+40 Hz main setting: t,2.630963557123087
+"40 Hz main setting: family-wise p (max |t|, sign-flip)",0.998000399920016
+40 Hz main setting: p corrected over the 36 settings at 40 Hz only (max |t|),0.11397720455908818
+40 Hz largest setting: p corrected over the 36 settings at 40 Hz only,0.02979404119176165
+10 Hz main setting: t,0.5153973653180259
+10 Hz main setting: family-wise p,1.0
+40 Hz: largest |t| over its 36 specifications,3.1973557792658633
+40 Hz: family-wise p of the largest specification,0.8344331133773245
+40 Hz: specifications significant and positive (of 36),10.0
+"40 Hz: joint test p (count of significant positive specs, one-sided)",0.02439512097580484
+40 Hz: median t across specifications,1.594087234850741
+"40 Hz: joint test p (median t, one-sided)",0.01779644071185763
+permutations,5000.0
+40 Hz main setting: rank among 38 centres 30-48.5 Hz (1 = largest),1.0
